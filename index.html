@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>周倚云 | 编导 / 短剧编剧 / AIGC 内容创作</title>
+  <meta name="description" content="周倚云个人简历与影视、新媒体、短剧编剧、AIGC 内容作品集网站">
+  <style>
+    :root {
+      --ink: #18201d;
+      --muted: #66706a;
+      --paper: #f6f4ef;
+      --white: #ffffff;
+      --line: #ddd8cf;
+      --green: #2f6654;
+      --red: #c95f4a;
+      --gold: #b9903d;
+      --blue: #345f88;
+      --shadow: 0 18px 52px rgba(24, 32, 29, .13);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video,
+    audio,
+    object {
+      max-width: 100%;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(24, 32, 29, .1);
+      background: rgba(246, 244, 239, .88);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--white);
+      font-size: 13px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .section {
+      padding: 84px 0;
+    }
+
+    .hero {
+      min-height: calc(100svh - 64px);
+      display: grid;
+      grid-template-columns: minmax(0, .94fr) minmax(340px, .64fr);
+      gap: clamp(32px, 6vw, 76px);
+      align-items: center;
+      padding-top: 52px;
+      padding-bottom: 52px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 800px;
+      margin-bottom: 24px;
+      font-size: clamp(44px, 7vw, 88px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin-bottom: 30px;
+      color: #424d47;
+      font-size: clamp(18px, 2.2vw, 22px);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .button,
+    .icon-button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 760;
+      cursor: pointer;
+    }
+
+    .button {
+      padding: 0 15px;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button.ghost {
+      border-color: var(--line);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .button svg,
+    .icon-button svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2;
+    }
+
+    .icon-button {
+      width: 42px;
+      padding: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 700px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      min-height: 90px;
+      padding: 18px 20px 18px 0;
+    }
+
+    .stat + .stat {
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .profile-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .poster {
+      min-height: 310px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(135deg, rgba(47,102,84,.94), rgba(52,95,136,.86)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='380' viewBox='0 0 620 380'%3E%3Cg fill='none' stroke='rgba(255,255,255,.38)' stroke-width='1.1'%3E%3Cpath d='M40 72h132M40 102h238M40 132h178M365 70h160M365 98h105M365 126h132'/%3E%3Cpath d='M-20 270c76-42 146-42 210-4s124 82 210 35c55-30 92-78 238-70'/%3E%3Cpath d='M-20 325c85-18 152 2 217-49s108-116 200-61 114 75 241 20'/%3E%3Crect x='42' y='198' width='110' height='72' rx='8'/%3E%3Crect x='178' y='198' width='110' height='72' rx='8'/%3E%3Crect x='314' y='198' width='110' height='72' rx='8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      color: var(--white);
+    }
+
+    .poster .label {
+      width: fit-content;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .poster-name {
+      display: grid;
+      gap: 10px;
+    }
+
+    .poster-name strong {
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .poster-name span {
+      opacity: .9;
+      line-height: 1.55;
+    }
+
+    .profile-list {
+      display: grid;
+      gap: 0;
+      padding: 0 24px;
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 16px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .profile-row:last-child {
+      border-bottom: 0;
+    }
+
+    .profile-row b {
+      font-size: 13px;
+      color: var(--green);
+    }
+
+    .profile-row span,
+    .profile-row a {
+      color: var(--muted);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(280px, .52fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-head p,
+    .card p,
+    .timeline p,
+    .skill-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      min-height: 250px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 28px rgba(24, 32, 29, .08);
+    }
+
+    .card-marker {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: var(--tone);
+      color: var(--white);
+      font-weight: 850;
+    }
+
+    .resume-band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #eceee8;
+    }
+
+    .resume-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, .47fr) minmax(0, 1fr);
+      gap: 46px;
+      align-items: start;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-group-title {
+      margin: 10px 0 2px;
+      color: var(--green);
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .role {
+      position: relative;
+      padding: 0 0 20px 26px;
+      border-left: 2px solid rgba(47, 102, 84, .25);
+    }
+
+    .role::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      background: #eceee8;
+    }
+
+    .role time {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 820;
+    }
+
+    .role h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .media-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .media-link-form {
+      flex: 1 1 340px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+    }
+
+    .media-link-form input {
+      min-height: 42px;
+      width: 100%;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .media-card {
+      min-height: 300px;
+      display: grid;
+      grid-template-rows: 170px 1fr;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 28px rgba(24, 32, 29, .08);
+      overflow: hidden;
+    }
+
+    .media-preview {
+      display: grid;
+      place-items: center;
+      background: var(--tone);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .media-preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #111;
+    }
+
+    .media-preview audio {
+      width: calc(100% - 28px);
+    }
+
+    .media-preview .media-type {
+      font-size: 42px;
+      font-weight: 860;
+    }
+
+    .media-body {
+      padding: 18px;
+    }
+
+    .media-body h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .media-body p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .pdf-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .55fr) minmax(320px, .45fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pdf-card {
+      min-height: 540px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .pdf-card object {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      display: block;
+    }
+
+    .contact-card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 28px rgba(24, 32, 29, .08);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .contact-item svg {
+      width: 36px;
+      height: 36px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--green);
+    }
+
+    .footer {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .section-head,
+      .resume-layout,
+      .pdf-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .work-grid,
+      .skills,
+      .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .actions,
+      .media-bar {
+        display: grid;
+      }
+
+      .button,
+      .media-link-form {
+        width: 100%;
+      }
+
+      .media-link-form {
+        grid-template-columns: 1fr;
+      }
+
+      .stats,
+      .work-grid,
+      .skills,
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat,
+      .stat + .stat {
+        padding: 16px 0;
+        border-left: 0;
+      }
+
+      .stat + .stat {
+        border-top: 1px solid var(--line);
+      }
+
+      .profile-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">ZY</span>
+        <span>周倚云</span>
+      </a>
+      <div class="nav-links">
+        <a href="#focus">方向</a>
+        <a href="#experience">经历</a>
+        <a href="#portfolio">作品</a>
+        <a href="#resume">简历</a>
+        <a href="#contact">联系</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="shell hero">
+      <div>
+        <p class="eyebrow">Director / Screenwriter / AIGC Creator</p>
+        <h1>周倚云</h1>
+        <p class="lead">编导、短剧编剧与 AIGC 内容创作者。经历覆盖喜剧剧情脚本、短剧大纲与分集卡点、达人测评账号编导、舞台监督、音频剪辑、与 AIGC 全流程学习者，现有 MV 作品 demo。</p>
+        <div class="actions">
+          <a class="button" href="#portfolio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            查看作品
+          </a>
+          <a class="button secondary" href="resume-202606.pdf" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            打开简历
+          </a>
+        </div>
+        <div class="stats" aria-label="简历摘要">
+          <div class="stat"><strong>编导</strong><span>参与周小磕账号内容编导，负责测评选题、脚本、执行与复盘</span></div>
+          <div class="stat"><strong>导演</strong><span>单条喜剧剧情脚本字数规模，覆盖导演、勘景、演员与服化道调度</span></div>
+          <div class="stat"><strong>AIGC</strong><span>了解 GPT、豆包、Seedance、Suno、Codex 等内容生产与工作流工具</span></div>
+        </div>
+      </div>
+
+      <aside class="profile-panel" aria-label="个人信息">
+        <div class="poster">
+          <span class="label">社招 / 杭州</span>
+          <div class="poster-name">
+            <strong>编导 · 编剧</strong>
+            <span>广播电视编导本科背景，兼具剧本创作、拍摄现场执行、AIGC 工作流、音频与后期审片经验。</span>
+          </div>
+        </div>
+        <div class="profile-list">
+          <div class="profile-row"><b>出生日期</b><span>2002.12.08</span></div>
+          <div class="profile-row"><b>电话</b><a href="tel:17342061007">17342061007</a></div>
+          <div class="profile-row"><b>邮箱</b><a href="mailto:acho202402@163.com">acho202402@163.com</a></div>
+          <div class="profile-row"><b>学历</b><span>武汉传媒学院 · 广播电视编导 · 本科</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="shell section" id="focus">
+      <div class="section-head">
+        <h2>内容方向</h2>
+        <p>这版先把简历里已有的经历整理成网站叙事。后续可以继续补充视频、音频、短剧链接、分镜脚本、作品截图和百度网盘素材。</p>
+      </div>
+      <div class="work-grid">
+        <article class="card">
+          <div class="card-marker" style="--tone: var(--green)">01</div>
+          <h3>短剧与剧情脚本</h3>
+          <p>短剧大纲、分集卡点、投流素材、热剧分析、喜剧剧情脚本创作与样片审核。</p>
+        </article>
+        <article class="card">
+          <div class="card-marker" style="--tone: var(--red)">02</div>
+          <h3>新媒体账号编导</h3>
+          <p>选题、脚本、达人沟通、商品测试、拍摄执行、布光、审片、数据复盘与商单平衡。</p>
+        </article>
+        <article class="card">
+          <div class="card-marker" style="--tone: var(--blue)">03</div>
+          <h3>现场导演与调度</h3>
+          <p>勘景、演员沟通、服化道筹备、摄影机与表演调度，覆盖拍摄前中后期流程。</p>
+        </article>
+        <article class="card">
+          <div class="card-marker" style="--tone: var(--gold)">04</div>
+          <h3>AIGC 与音频创作</h3>
+          <p>了解剧本打磨、资产设定、生图、图生视频、音乐制作和工作流整理，可衔接内容创意到素材生产。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="resume-band" id="experience">
+      <div class="shell section resume-layout">
+        <div>
+          <p class="eyebrow">Experience</p>
+          <h2>工作经历</h2>
+        </div>
+        <div class="timeline">
+          <article class="role">
+            <time>2026.01.12 - 2026.04.17</time>
+            <h3>杭州东青品牌策划有限公司 · 编导 / 新媒体部门</h3>
+            <p>担任【抽象的派】账号编导，负责喜剧剧本创作：基于高话题度视频提取剧情向内容，撰写约 2000 字剧情脚本；拍摄中担任导演，完成勘景、演员、服化道、摄影机与演员调度；后期审样片，并依据作品数据复盘。</p>
+          </article>
+          <article class="role">
+            <time>2025.09.01 - 2025.11.30</time>
+            <h3>杭州北橙文化传媒有限公司 · 编导 / MCN</h3>
+            <p>服务【周小磕】账号（188w 粉丝），负责多品牌无广测评内容：选题、商品测试、脚本、拍摄执行与布光、红黑榜总结、审样片、数据复盘，并对接商务部门联系品牌方；同时根据达人账号风格撰写商单脚本，平衡 PR 与达人意见。</p>
+          </article>
+          <article class="role">
+            <time>2023.12 - 2024.02</time>
+            <h3>天津合一影视传媒有限公司 · 短剧编剧</h3>
+            <p>项目制参与短剧《我不当大哥好多年》编剧，项目在横店拍摄，并已上线腾讯。</p>
+          </article>
+          <h3 class="timeline-group-title">实习经历</h3>
+          <article class="role">
+            <time>2025.05 - 2025.07</time>
+            <h3>浙江修源正康科技有限公司 · 编导</h3>
+            <p>参与大健康行业内容创作，负责口播脚本、IP 账号内容、团购直播间引流账号脚本、跟拍执行、前期物料准备与拍摄场景搭建配合。</p>
+          </article>
+          <article class="role">
+            <time>2024.12 - 2025.01</time>
+            <h3>杭州剧点网络技术有限公司 · 短剧编剧</h3>
+            <p>负责短剧大纲、分级卡点、投流素材、热剧分析与样片审核。</p>
+          </article>
+          <article class="role">
+            <time>2022.09 - 2023.01</time>
+            <h3>湖北广播电视台 · 舞台监督 / 话剧</h3>
+            <p>参与湖北省中小学生课本剧创作，完成《奇妙的音乐世界》音乐选择与剪辑、背景剪辑、服化道筹备；在《蚂蚁王国》中任舞台监督，并担任剧目《好的，晚安》音响师。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="skills">
+      <div class="section-head">
+        <h2>教育、证书与工具</h2>
+        <p>简历里已有的信息先做成三组清晰模块，后面可以继续补作品链接、奖项证明、证书图片或课程项目。</p>
+      </div>
+      <div class="skills">
+        <article class="skill-card">
+          <h3>教育背景</h3>
+          <p>武汉传媒学院，广播电视编导本科。主要课程包括融合媒体运营、节目策划、影视制片管理、影视文化与批评、新闻采访、纪录片创作、文艺节目编导、影视调色、大学英语。</p>
+        </article>
+        <article class="skill-card">
+          <h3>证书能力</h3>
+          <p>英语六级 536 分、演出经纪人资格证、C2 驾照、普通话二甲。</p>
+        </article>
+        <article class="skill-card">
+          <h3>软件与 AIGC</h3>
+          <p>熟练使用 WPS，具备 PS、PR、AU、FL Studio、秀米、剪映等经验；了解 AIGC 一体式创作，剧本打磨和资产设定可使用 GPT/豆包，Agent 画布可使用 libtv/tapnow，生图模型包括 nanobanana2/GPT Image，图生视频使用 Seedance 2.0，音乐制作使用 Suno，工作流整理优化使用 vibe coding/Codex。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section" id="portfolio">
+      <div class="section-head">
+        <h2>作品库</h2>
+        <p>查看作品请点击百度网盘作品集</p>
+      </div>
+
+      <div class="media-bar">
+        <input class="sr-only" id="mediaInput" type="file" accept="video/*,audio/*,.mov,.mp4,.mp3,.m4a,.wav" multiple>
+        <button class="button" id="pickMedia" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          添加作品
+        </button>
+        <form class="media-link-form" id="linkForm">
+          <label class="sr-only" for="linkInput">作品链接</label>
+          <input id="linkInput" type="url" placeholder="https://pan.baidu.com/..." autocomplete="off">
+          <button class="button secondary" type="submit">添加链接</button>
+        </form>
+      </div>
+
+      <div class="media-grid" id="mediaGrid"></div>
+    </section>
+
+    <section class="shell section" id="resume">
+      <div class="section-head">
+        <h2>原始简历</h2>
+        <p>桌面文件《简历202606.pdf》已复制到网站目录，页面中可直接预览，也可以单独打开。</p>
+      </div>
+      <div class="pdf-panel">
+        <div class="pdf-card">
+          <object data="resume-202606.pdf" type="application/pdf">
+            <a class="button" href="resume-202606.pdf" target="_blank" rel="noreferrer">打开 PDF 简历</a>
+          </object>
+        </div>
+        <aside class="contact-card" id="contact">
+          <p class="eyebrow">Contact</p>
+          <h2>联系周倚云</h2>
+          <div class="contact-list">
+            <a class="contact-item" href="tel:17342061007">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.59 2.61a2 2 0 0 1-.45 2.11L9 10.68a16 16 0 0 0 4.32 4.32l1.24-1.24a2 2 0 0 1 2.11-.45c.84.27 1.71.47 2.61.59A2 2 0 0 1 22 16.92z"/></svg>
+              <span>17342061007</span>
+            </a>
+            <a class="contact-item" href="mailto:acho202402@163.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+              <span>acho202402@163.com</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>© 2026 周倚云</span>
+    <span>Resume + Portfolio Website</span>
+  </footer>
+
+  <script>
+    const mediaGrid = document.getElementById("mediaGrid");
+    const mediaInput = document.getElementById("mediaInput");
+    const linkInput = document.getElementById("linkInput");
+
+    const baseWorks = [
+      {
+        title: "《我不当大哥好多年》",
+        type: "短剧",
+        desc: "项目制短剧编剧，项目于横店拍摄并已上线腾讯。",
+        tone: "linear-gradient(135deg, #2f6654, #7ea88e)"
+      },
+      {
+        title: "周小磕账号测评内容",
+        type: "新媒体",
+        desc: "188w 粉丝账号编导，覆盖选题、脚本、拍摄执行、布光、审片与复盘。",
+        tone: "linear-gradient(135deg, #c95f4a, #d8a043)"
+      },
+      {
+        title: "【抽象的派】喜剧剧情脚本",
+        type: "脚本",
+        desc: "围绕高话题度视频提炼剧情，完成约 2000 字脚本，并参与现场导演执行与后期复盘。",
+        tone: "linear-gradient(135deg, #345f88, #7aa5bf)"
+      },
+      {
+        title: "百度网盘作品集",
+        type: "网盘",
+        desc: "作品集分享链接，提取码：teey。",
+        link: "https://pan.baidu.com/s/133UA6IhWTMMzmoBWBtZj7g?pwd=teey",
+        tone: "linear-gradient(135deg, #18201d, #b9903d)"
+      }
+    ];
+
+    const renderBaseWorks = () => {
+      mediaGrid.innerHTML = baseWorks.map(work => `
+        <article class="media-card">
+          <div class="media-preview" style="--tone: ${work.tone}">
+            <span class="media-type">${work.type}</span>
+          </div>
+          <div class="media-body">
+            <h3>${work.link ? `<a href="${work.link}" target="_blank" rel="noreferrer">${work.title}</a>` : work.title}</h3>
+            <p>${work.desc}</p>
+            ${work.link ? `<p><a href="${work.link}" target="_blank" rel="noreferrer">打开作品集链接</a></p>` : ""}
+          </div>
+        </article>
+      `).join("");
+    };
+
+    const addMediaCard = ({ title, desc, url, mime, link }) => {
+      const card = document.createElement("article");
+      card.className = "media-card";
+
+      const preview = document.createElement("div");
+      preview.className = "media-preview";
+      preview.style.setProperty("--tone", "linear-gradient(135deg, #18201d, #345f88)");
+
+      if (mime && mime.startsWith("video/")) {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.src = url;
+        preview.append(video);
+      } else if (mime && mime.startsWith("audio/")) {
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.src = url;
+        preview.append(audio);
+      } else {
+        const label = document.createElement("span");
+        label.className = "media-type";
+        label.textContent = link ? "LINK" : "FILE";
+        preview.append(label);
+      }
+
+      const body = document.createElement("div");
+      body.className = "media-body";
+      body.innerHTML = link
+        ? `<h3><a href="${link}" target="_blank" rel="noreferrer">${title}</a></h3><p>${desc}</p>`
+        : `<h3>${title}</h3><p>${desc}</p>`;
+
+      card.append(preview, body);
+      mediaGrid.prepend(card);
+    };
+
+    document.getElementById("pickMedia").addEventListener("click", () => mediaInput.click());
+
+    mediaInput.addEventListener("change", event => {
+      [...event.target.files].forEach(file => {
+        addMediaCard({
+          title: file.name,
+          desc: `${file.type || "媒体文件"} · ${(file.size / 1024 / 1024).toFixed(1)} MB`,
+          url: URL.createObjectURL(file),
+          mime: file.type
+        });
+      });
+      mediaInput.value = "";
+    });
+
+    document.getElementById("linkForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const link = linkInput.value.trim();
+      if (!link) return;
+      addMediaCard({
+        title: "百度网盘作品链接",
+        desc: link,
+        link
+      });
+      linkInput.value = "";
+    });
+
+    renderBaseWorks();
+  </script>
+</body>
+</html>
